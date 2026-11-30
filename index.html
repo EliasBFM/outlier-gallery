@@ -1,317 +1,245 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Outlier Videos</title>
+<title>Outlier Title Formats</title>
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0c0e12;
-    --bg-elev: #151821;
-    --bg-card: #181c27;
-    --bg-card-hover: #1d2230;
-    --bg-suggest: #141c2a;
-    --border: #2a3040;
-    --text: #e8eaf0;
-    --muted: #9aa3b5;
-    --faint: #6b7385;
-    --accent: #7cb8ff;
-    --accent-2: #9ee7c6;
-    --accent-btn: #3b82f6;
-    --accent-btn-text: #f4f8ff;
-    --chip-both: #1f3d32;
-    --chip-both-text: #9ee7c6;
-    --chip-thumb: #2a2a12;
-    --chip-thumb-text: #e6d37a;
-    --chip-title: #1c2c44;
-    --chip-title-text: #9ec1f0;
-    --tag: #2a3144;
-    --tag-text: #c5d0e6;
-    --draft: #2a2418;
-    --draft-text: #f0d9a8;
-    --shadow: 0 8px 24px rgba(0,0,0,.35);
-    --radius: 14px;
+  :root, [data-theme="dark"] {
+    --bg: #1e1e1e;
+    --surface: #262626;
+    --surface-2: #202020;
+    --surface-hover: #2b2b2b;
+    --border: #363636;
+    --border-strong: #444;
+    --text: #dadada;
+    --text-strong: #f2f2f2;
+    --muted: #999;
+    --faint: #6f6f6f;
+    --accent: #7f6df2;
+    --accent-soft: rgba(127,109,242,.16);
+    --accent-text: #a99bf7;
+    --fmt-bg: #202020;
+    --thumb-bg: #181818;
+    --bar-bg: rgba(30,30,30,.86);
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-2: #f4f4f2;
+    --surface-hover: #ffffff;
+    --border: #e7e6e3;
+    --border-strong: #d6d5d1;
+    --text: #1a1a1a;
+    --text-strong: #0d0d0d;
+    --muted: #6b6b6b;
+    --faint: #9a9a97;
+    --accent: #6a58e8;
+    --accent-soft: rgba(106,88,232,.10);
+    --accent-text: #5a48d6;
+    --fmt-bg: #f4f4f2;
+    --thumb-bg: #ecebe8;
+    --bar-bg: rgba(250,250,249,.86);
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.45; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .page-head { max-width: 1400px; margin: 0 auto; padding: 22px 20px 0; }
-  .page-head h1 { font-size: 1.35rem; font-weight: 650; margin: 0 0 2px; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); font-size: .82rem; margin: 0 0 16px; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font: inherit; color: inherit; }
+  .container { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
 
-  .suggest {
-    background: var(--bg-suggest);
-    border: 1px solid #2c3d5a;
-    border-radius: 16px;
-    padding: 18px 18px 16px;
-    box-shadow: var(--shadow);
-    margin-bottom: 18px;
+  /* Header */
+  .site-head { padding: 36px 0 20px; }
+  .head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-strong); }
+  .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .icon-btn {
+    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
   }
-  .suggest h2 { margin: 0 0 4px; font-size: 1.08rem; font-weight: 650; letter-spacing: -0.02em; }
-  .suggest .hint { margin: 0 0 12px; color: var(--muted); font-size: .84rem; }
-  .suggest-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  #suggest-q {
-    flex: 1 1 280px;
-    min-width: 200px;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid #3a4d6e;
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 1rem;
-  }
-  #suggest-q:focus { outline: 2px solid #4d7ecf; outline-offset: 1px; }
-  #suggest-btn {
-    flex: 0 0 auto;
-    background: var(--accent-btn);
-    color: var(--accent-btn-text);
-    border: 0;
-    border-radius: 10px;
-    padding: 12px 18px;
-    font-size: .95rem;
-    font-weight: 650;
-    cursor: pointer;
-  }
-  #suggest-btn:hover { filter: brightness(1.08); }
-  #thumb-check { margin: 10px 0 0; font-size: .82rem; color: var(--muted); min-height: 1.3em; }
-  #suggest-results { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
-  .suggest-meta { color: var(--muted); font-size: .84rem; margin: 0 0 4px; }
-  .fmt-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-  }
-  .fmt-score {
-    display: inline-block;
-    font-variant-numeric: tabular-nums;
-    font-size: .75rem;
-    font-weight: 650;
-    color: var(--accent-2);
-    background: #153028;
-    border-radius: 999px;
-    padding: 1px 8px;
-    margin-left: 8px;
-    vertical-align: middle;
-  }
-  .fmt-skel { font-weight: 650; font-size: 1rem; margin: 0 0 6px; line-height: 1.35; }
-  .fmt-skel .n { color: var(--accent); margin-right: 6px; }
-  .fmt-why { color: var(--muted); font-size: .82rem; margin: 0 0 8px; }
-  .fmt-draft {
-    background: var(--draft);
-    color: var(--draft-text);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: .88rem;
-    margin: 0 0 12px;
-  }
-  .fmt-draft .lbl {
-    display: inline-block;
-    font-size: .68rem;
-    font-weight: 750;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    background: #4a3c22;
-    color: #f8e7c4;
-    border-radius: 999px;
-    padding: 1px 7px;
-    margin-right: 8px;
-    vertical-align: middle;
-  }
-  .fmt-exs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-  .ex {
-    display: grid;
-    grid-template-columns: 112px 1fr;
-    gap: 10px;
-    align-items: start;
-    background: #10131a;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .ex .ex-thumb { aspect-ratio: 16/9; background: #0a0c10; display: block; }
-  .ex .ex-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ex .ex-body { padding: 8px 10px 10px 0; min-width: 0; }
-  .ex .ex-title { font-weight: 650; font-size: .86rem; line-height: 1.3; }
-  .ex .ex-title a { color: var(--text); }
-  .ex .ex-title a:hover { color: var(--accent); }
-  .ex .ex-meta { color: var(--muted); font-size: .75rem; margin-top: 3px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .ex .ex-tag { margin-top: 6px; }
-  .ex .ex-tt {
-    margin-top: 6px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: .74rem;
-    color: #d7dbe6;
-  }
-  .back-bar { position: sticky; top: 0; z-index: 5; padding: 6px 0; background: var(--bg-suggest); }
-  .back-btn { background: var(--accent-btn); color: var(--accent-btn-text); border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 600; font-size: .88rem; cursor: pointer; }
-  .back-btn:hover { filter: brightness(1.08); }
-  .suggest-empty { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  .icon-btn:hover { color: var(--text-strong); border-color: var(--border-strong); background: var(--surface); }
+  .icon-btn svg { width: 16px; height: 16px; }
+  [data-theme="dark"] .icon-sun { display: block; } [data-theme="dark"] .icon-moon { display: none; }
+  [data-theme="light"] .icon-sun { display: none; } [data-theme="light"] .icon-moon { display: block; }
 
-  .bar {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(12,14,18,.92);
-    backdrop-filter: blur(10px);
+  /* Format finder */
+  .finder { margin-top: 20px; display: flex; gap: 8px; max-width: 620px; }
+  .finder input { flex: 1; min-width: 0; }
+  .field {
+    height: 34px; padding: 0 12px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field::placeholder { color: var(--faint); }
+  .field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .btn {
+    height: 34px; padding: 0 14px; border-radius: 8px; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text); font-weight: 500;
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bar-bg);
+    -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 12px 20px 14px;
   }
-  .bar-inner { max-width: 1400px; margin: 0 auto; }
-  .bar h2 { font-size: .78rem; font-weight: 650; margin: 0 0 8px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .controls input[type="search"], .controls select {
-    background: var(--bg-elev); color: var(--text);
-    border: 1px solid var(--border); border-radius: 8px;
-    padding: 8px 10px; font-size: .9rem;
+  .toolbar .container { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+  .seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); }
+  .tab {
+    height: 28px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent;
+    color: var(--muted); font-weight: 500; cursor: pointer; white-space: nowrap;
   }
-  .controls input[type="search"] { flex: 1 1 240px; min-width: 180px; }
-  .controls select { flex: 0 1 auto; }
-  .shown { color: var(--faint); font-size: .8rem; margin: 8px 0 0; }
-  .wrap { max-width: 1400px; margin: 0 auto; padding: 20px; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    display: flex; flex-direction: column;
-    box-shadow: var(--shadow);
-    transition: transform .15s ease, background .15s ease;
-  }
-  .card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
-  .thumb-wrap {
-    position: relative; aspect-ratio: 16/9; background: #0a0c10;
-    overflow: hidden;
-  }
-  .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .thumb-missing {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--faint); font-size: .85rem;
-    background: repeating-linear-gradient(-45deg, #12151c, #12151c 8px, #161a22 8px, #161a22 16px);
-  }
-  .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .title { font-weight: 650; font-size: .98rem; line-height: 1.3; color: var(--text); }
-  .title a { color: inherit; }
-  .title a:hover { color: var(--accent); }
-  .meta { color: var(--muted); font-size: .8rem; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-  .mult { color: var(--accent-2); font-weight: 650; font-variant-numeric: tabular-nums; }
-  .channel { color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    font-size: .7rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase;
-    padding: 2px 7px; border-radius: 999px;
-  }
-  .chip.both { background: var(--chip-both); color: var(--chip-both-text); }
-  .chip.thumbnail { background: var(--chip-thumb); color: var(--chip-thumb-text); }
-  .chip.title { background: var(--chip-title); color: var(--chip-title-text); }
-  .chip.tag { background: var(--tag); color: var(--tag-text); text-transform: none; letter-spacing: 0; font-weight: 600; }
-  .thumb-text {
-    font-size: .82rem; color: #d7dbe6;
-    background: #10131a; border: 1px solid var(--border);
-    border-radius: 8px; padding: 7px 9px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    white-space: pre-wrap; word-break: break-word;
-  }
-  .thumb-text.empty { display: none; }
-  .fmt { font-size: .75rem; color: var(--faint); }
-  .fmt strong { color: var(--muted); font-weight: 600; }
-  .empty { color: var(--muted); text-align: center; padding: 60px 20px; grid-column: 1 / -1; }
-  footer {
-    max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px;
-    color: var(--faint); font-size: .75rem;
-  }
-
-  .tabs { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
-  .tab { background: var(--bg-elev); color: var(--muted); border: 1px solid var(--border); border-radius: 999px;
-    padding: 7px 14px; font-size: .88rem; font-weight: 650; cursor: pointer; }
   .tab:hover { color: var(--text); }
-  .tab.active { background: var(--accent-btn); color: var(--accent-btn-text); border-color: var(--accent-btn); }
-  .tab .n { opacity: .8; font-weight: 600; margin-left: 4px; font-variant-numeric: tabular-nums; }
-  .chip.yt-research { background: #2b1f3d; color: #cbb3f2; }
-  .chip.scan-backfill { background: #1f3a3d; color: #b3e4f2; }
-  .chip.banned { background: #3d1f1f; color: #f2b3b3; }
-  .chip.celebs { background: #3d311f; color: #f2d9b3; }
-  .views { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .sortnote { color: var(--faint); font-size: .75rem; margin: 6px 0 0; }
-  .fmt .kind { color: var(--faint); font-style: italic; }
+  .tab.active { background: var(--surface); color: var(--text-strong); box-shadow: 0 0 0 1px var(--border); }
+  [data-theme="light"] .tab.active { box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px var(--border); }
+  .tab .n { color: var(--faint); margin-left: 6px; font-variant-numeric: tabular-nums; font-weight: 400; }
+  #q { flex: 1 1 220px; min-width: 160px; }
+  select.field { padding-right: 28px; appearance: none; -webkit-appearance: none; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 15px, calc(100% - 11px) 15px; background-size: 4px 4px; background-repeat: no-repeat; }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+  .toggle:hover { color: var(--text); }
+  .toggle input { accent-color: var(--accent); margin: 0; }
+  .count { margin-left: auto; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  .chip.fresh { background:#173326; color:#8fe3b4; } .chip.aging { background:#3a3319; color:#e8d27a; } .chip.stale { background:#3b2323; color:#f0a9a9; }
-  .chip.over { background:#4a1f2e; color:#ffb3c7; } .chip.older { background:#2a2a2a; color:#c9c9c9; } .chip.below { background:#2b2f3a; color:#b9c3d6; } .chip.backfill { background:#1f3a2c; color:#a8f0c9; }
-  .stats { color: var(--muted); font-size: .74rem; margin-top: 6px; font-variant-numeric: tabular-nums; }
-  .togglerow { display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; font-size:.82rem; color:var(--muted); }
-  .togglerow label { display:inline-flex; gap:6px; align-items:center; cursor:pointer; }
+  /* Finder results */
+  .results { padding-top: 24px; }
+  .results[hidden] { display: none; }
+  .results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .results-head h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-strong); }
+  .results-head h2 span { color: var(--muted); font-weight: 400; }
+  .fmt-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .fmt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 14px 16px; border-top: 1px solid var(--border); align-items: center; }
+  .fmt-row:first-child { border-top: 0; }
+  .fmt-skel { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--text-strong); }
+  .fmt-draft { margin-top: 4px; color: var(--muted); font-size: 13px; }
+  .fmt-draft b { color: var(--text); font-weight: 500; }
+  .fmt-exs { display: flex; gap: 6px; }
+  .fmt-exs a { display: block; width: 96px; aspect-ratio: 16/9; border-radius: 5px; overflow: hidden; background: var(--thumb-bg); }
+  .fmt-exs img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .15s; }
+  .fmt-exs a:hover img { opacity: .85; }
+  .more-row { padding: 10px; text-align: center; border-top: 1px solid var(--border); }
+  .note { color: var(--muted); }
+
+  /* Grid */
+  main { padding-top: 24px; padding-bottom: 64px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 28px 20px; }
+  .card { display: flex; flex-direction: column; gap: 10px; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 330px; }
+  .thumb { display: block; position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: var(--thumb-bg); }
+  .thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); pointer-events: none; }
+  [data-theme="light"] .thumb::after { box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+  .card:hover .thumb img { transform: scale(1.02); }
+  .thumb-missing { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--faint); font-size: 12px; }
+  .card-title {
+    margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--text-strong); letter-spacing: -0.005em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-title a:hover { color: var(--accent-text); }
+  .meta-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: -4px; }
+  .meta { color: var(--muted); font-size: 12.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta .sep { margin: 0 5px; color: var(--faint); }
+  .mult { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+  .mult.low { color: var(--muted); font-weight: 500; }
+  .fmt {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px; line-height: 1.5; color: var(--muted);
+    background: var(--fmt-bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px;
+    word-break: break-word;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 11px; font-weight: 500; line-height: 18px; padding: 0 7px; border-radius: 5px; color: var(--muted); border: 1px solid var(--border); }
+  .chip.new { color: var(--accent-text); border-color: transparent; background: var(--accent-soft); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 80px 20px; }
+
+  @media (max-width: 720px) {
+    .container { padding: 0 16px; }
+    .site-head { padding-top: 24px; }
+    .toolbar .container { gap: 8px 12px; }
+    .seg { order: 1; width: 100%; }
+    .seg .tab { flex: 1; }
+    #q { order: 2; flex-basis: 100%; }
+    #sort { order: 3; }
+    .toggle { order: 4; }
+    .count { order: 5; }
+    .grid { grid-template-columns: 1fr; gap: 24px; }
+    .fmt-row { grid-template-columns: 1fr; }
+    .fmt-exs a { width: 30%; }
+  }
 </style>
 </head>
 <body>
-  <div class="page-head">
-    <h1>Outlier Videos</h1>
-    <p class="sub">2512 videos that ran well above their own channel's typical views · 1800 on the Formats tab · 712 on the Celebrity Guests tab</p>
-    <section class="suggest" aria-labelledby="suggest-heading">
-      <h2 id="suggest-heading">Suggest formats</h2>
-      <p class="hint">Type a video idea or a working title. Every saved outlier format is listed below, best matches first. Suggestions use the title and thumbnail banks only — nothing is invented.</p>
-      <form id="suggest-form" class="suggest-row">
-        <input id="suggest-q" type="text" name="idea" autocomplete="off"
-          placeholder="A video idea, e.g. Riot CEO on AI lease costs"
-          aria-label="Video idea or working title">
-        <button type="submit" id="suggest-btn">Rank formats</button>
+  <header class="site-head">
+    <div class="container">
+      <div class="head-row">
+        <div>
+          <h1>Outlier Title Formats</h1>
+          <p class="subtitle" id="subtitle">YouTube videos that ran well above their channel's average views.</p>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+      <form class="finder" id="suggest-form">
+        <input class="field" id="suggest-q" type="text" autocomplete="off" placeholder="Find formats for a video idea" aria-label="Video idea">
+        <button type="submit" class="btn primary">Find</button>
       </form>
-      <p id="thumb-check"></p>
-      <div id="suggest-results" hidden></div>
-    </section>
-  </div>
-  <header class="bar">
-    <div class="bar-inner">
-      <h2>Browse the bank</h2>
-      <div class="tabs" role="tablist"><button type="button" class="tab active" role="tab" data-tab="formats">Formats <span class="n" id="n-formats"></span></button><button type="button" class="tab" role="tab" data-tab="celebs">Celebrity Guests <span class="n" id="n-celebs"></span></button></div>
-      <div class="controls">
-        <input type="search" id="q" placeholder="Search title, channel, thumbnail text, format, tag, or ID" autocomplete="off">
-        <select id="tag" aria-label="Filter by pattern tag" style="display:none">
-          <option value="">All pattern tags</option>
-        </select>
-        <select id="source" aria-label="Filter by source" style="display:none">
-          <option value="">All sources</option>
-          <option value="both">Both banks</option>
-          <option value="thumbnail">Thumbnail bank only</option>
-          <option value="title">Title bank only</option>
-          <option value="yt-research">YouTube Research Outliers</option>
-          <option value="scan-backfill">Scan backfill (celebrity guests)</option>
-          <option value="backfill">Historical backfill (Nov 2025 to Aug 2026)</option>
-        </select>
-        <select id="sort" aria-label="Sort">
-          <option value="newest">Default: newest logged</option>
-          <option value="multiple">Outlier multiple: high to low</option>
-          <option value="multiple-asc">Outlier multiple: low to high</option>
-          <option value="views">Views: high to low</option>
-          <option value="views-asc">Views: low to high</option>
-          <option value="age">Age: newest uploads first</option>
-          <option value="age-desc">Age: oldest uploads first</option>
-          <option value="used">Times used: most first</option>
-          <option value="used-asc">Times used: fewest first</option>
-          <option value="examples">Examples seen: most first</option>
-          <option value="examples-asc">Examples seen: fewest first</option>
-        </select>
-      </div>
-      <div class="togglerow">
-        <label style="display:none"><input type="checkbox" id="hide-stale"></label>
-        <label style="display:none"><input type="checkbox" id="hide-aging"></label>
-        <label><input type="checkbox" id="hide-over"> Hide Overused</label>
-        <label><input type="checkbox" id="hide-older"> Hide Old</label>
-      </div>
-      <p class="shown" id="shown"></p>
-      <p class="sortnote">Multiple = views vs the average of that channel&#39;s ~20 nearby uploads (vidIQ-style). Outlier cutoff 2x. New = uploaded in the last 7 days.</p>
     </div>
   </header>
-  <main class="wrap">
+
+  <div class="toolbar">
+    <div class="container">
+      <div class="seg" role="tablist">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="formats">Formats<span class="n" id="n-formats"></span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="celebs">Celebrity Guests<span class="n" id="n-celebs"></span></button>
+      </div>
+      <input type="search" class="field" id="q" placeholder="Search titles, channels, formats" autocomplete="off" aria-label="Search">
+      <select class="field" id="sort" aria-label="Sort">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="multiple">Highest multiple</option>
+        <option value="views">Most views</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="hide-over"> Hide Overused</label>
+      <label class="toggle"><input type="checkbox" id="hide-older"> Hide Old</label>
+      <span class="count" id="shown"></span>
+    </div>
+  </div>
+
+  <section class="results container" id="suggest-results" hidden></section>
+
+  <main class="container">
     <div class="grid" id="grid"></div>
   </main>
-  <footer>View counts, titles and formats come from public YouTube data. Nothing here was invented.</footer>
 <script>
 (function (root) {
   "use strict";
@@ -1142,37 +1070,48 @@ const DATA = [{"id":"-HppUFVl-Ak","url":"https://www.youtube.com/watch?v=-HppUFV
 
 const $grid = document.getElementById("grid");
 const $q = document.getElementById("q");
-const $tag = document.getElementById("tag");
-const $source = document.getElementById("source");
 const $sort = document.getElementById("sort");
 const $shown = document.getElementById("shown");
+const $hideOver = document.getElementById("hide-over");
+const $hideOld = document.getElementById("hide-older");
 const $suggestForm = document.getElementById("suggest-form");
 const $suggestQ = document.getElementById("suggest-q");
-const $thumbCheck = document.getElementById("thumb-check");
 const $suggestResults = document.getElementById("suggest-results");
 
-const tags = [...new Set(DATA.map(d => d.pattern_tag).filter(Boolean))].sort((a,b) => a.localeCompare(b));
-for (const t of tags) {
-  const opt = document.createElement("option");
-  opt.value = t;
-  opt.textContent = t;
-  $tag.appendChild(opt);
-}
-
-const SOURCE_LABEL = { backfill: "Historical backfill", both: "Both banks", thumbnail: "Thumbnail bank", title: "Title bank", "yt-research": "YouTube Research Outliers", "scan-backfill": "Scan backfill" };
 let TAB = "formats";
 const SUGGEST_DATA = DATA.filter(d => d.tab !== "celebs" && !d.banned && ((d.source !== "yt-research" && d.source !== "backfill") || d.fmt_kind === "curated"));
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const THIS_YEAR = new Date().getFullYear();
+
+/* Theme */
+(function () {
+  const btn = document.getElementById("theme-toggle");
+  btn.addEventListener("click", function () {
+    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+})();
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
   })[c]);
 }
-
+function channelName(c) { return String(c || "").replace(/\s*\(`?(?:@|channel[\s\/])[^)]*\)\s*$/, "").trim(); }
+function fmtDate(d) {
+  if (!d.date) return d.age || "";
+  const p = d.date.split("-");
+  const y = +p[0], m = MONTHS[+p[1] - 1], day = +p[2];
+  if (d.approx_date) return m + " " + y;
+  return m + " " + day + (y !== THIS_YEAR ? ", " + y : "");
+}
+function isNew(d) {
+  return !!d.date && (Date.now() - new Date(d.date + "T12:00:00").getTime()) <= 7 * 86400000;
+}
 function hay(d) {
-  return [
-    d.title, d.channel, d.thumb_text, d.pattern_tag, d.title_format, d.id, d.source, d.multiple_label, d.date, d.views_label, d.age, d.subs
-  ].join(" ").toLowerCase();
+  if (!d._hay) d._hay = [d.title, channelName(d.channel), d.title_format, d.id].join(" ").toLowerCase();
+  return d._hay;
 }
 
 function compareNewest(a, b) {
@@ -1183,211 +1122,140 @@ function compareNewest(a, b) {
   if (bm == null) return -1;
   return bm - am;
 }
-
-function compareMultiple(a, b) {
-  const am = a.multiple, bm = b.multiple;
-  if (am == null && bm == null) return compareNewest(a, b);
-  if (am == null) return 1;
-  if (bm == null) return -1;
-  if (bm !== am) return bm - am;
-  return compareNewest(a, b);
+function compareOldest(a, b) {
+  if (!a.date && !b.date) return 0;
+  if (!a.date) return 1;
+  if (!b.date) return -1;
+  return a.date !== b.date ? a.date.localeCompare(b.date) : compareNewest(a, b);
 }
-
-function numCmp(key, dir) {
+function numDesc(key) {
   return function (a, b) {
-    var av = a[key], bv = b[key];
+    const av = a[key], bv = b[key];
     if (av == null && bv == null) return compareNewest(a, b);
     if (av == null) return 1;
     if (bv == null) return -1;
-    if (av !== bv) return dir === "asc" ? av - bv : bv - av;
-    return compareNewest(a, b);
+    return av !== bv ? bv - av : compareNewest(a, b);
   };
 }
-function ageCmp(dir){ return function(a,b){ var av=a.age_days,bv=b.age_days; if(av==null&&bv==null) return compareNewest(a,b); if(av==null) return 1; if(bv==null) return -1; if(av!==bv) return dir==="asc"?av-bv:bv-av; return compareNewest(a,b); }; }
-const SORTERS = {
-  age: ageCmp("asc"),
-  "age-desc": ageCmp("desc"),
-  used: numCmp("used","desc"),
-  "used-asc": numCmp("used","asc"),
-  examples: numCmp("examples","desc"),
-  "examples-asc": numCmp("examples","asc"),
-  newest: compareNewest,
-  multiple: numCmp("multiple", "desc"),
-  "multiple-asc": numCmp("multiple", "asc"),
-  views: numCmp("views", "desc"),
-  "views-asc": numCmp("views", "asc")
-};
+const SORTERS = { newest: compareNewest, oldest: compareOldest, multiple: numDesc("multiple"), views: numDesc("views") };
 
 function tabRows() { return DATA.filter(d => (d.tab || "formats") === TAB); }
-function updateTabCounts() {
-  document.getElementById("n-formats").textContent = DATA.filter(d => (d.tab || "formats") === "formats").length;
-  document.getElementById("n-celebs").textContent = DATA.filter(d => d.tab === "celebs").length;
+function updateCounts() {
+  const nf = DATA.filter(d => (d.tab || "formats") === "formats").length;
+  const nc = DATA.filter(d => d.tab === "celebs").length;
+  document.getElementById("n-formats").textContent = nf.toLocaleString("en-US");
+  document.getElementById("n-celebs").textContent = nc.toLocaleString("en-US");
+  document.getElementById("subtitle").textContent =
+    DATA.length.toLocaleString("en-US") + " YouTube videos that ran well above their channel's average views.";
 }
 
-function thumbSrc(d) {
-  return d && d.image ? d.image : "";
-}
-
-function render() {
-  const q = $q.value.trim().toLowerCase();
-  const tag = $tag.value;
-  const source = $source.value;
-  const sort = $sort.value;
-  const pool = tabRows();
-  let rows = pool.filter(d => {
-    if (tag && d.pattern_tag !== tag) return false;
-    if (source && d.source !== source) return false;
-    if (q && !hay(d).includes(q)) return false;
-    if (document.getElementById("hide-stale").checked && d.fresh === "Stale") return false;
-    if (document.getElementById("hide-aging").checked && d.fresh === "Aging") return false;
-    if (document.getElementById("hide-over").checked && d.over) return false;
-    if (document.getElementById("hide-older").checked && d.older) return false;
-    return true;
-  });
-  rows.sort(SORTERS[sort] || compareNewest);
-  updateTabCounts();
-  $shown.textContent = (TAB === "celebs" ? "Celebrity Guests: " : "Formats: ") + (rows.length === pool.length
-    ? rows.length + " videos"
-    : rows.length + " of " + pool.length + " videos");
-  if (!rows.length) {
-    $grid.innerHTML = '<p class="empty">No videos match these filters.</p>';
-    return;
-  }
-  $grid.innerHTML = rows.map(d => {
-    const img = thumbSrc(d)
-      ? '<img src="' + esc(thumbSrc(d)) + '" alt="" loading="lazy">'
-      : '<div class="thumb-missing">No thumbnail</div>';
-    const tt = (window.Suggest && Suggest.displayThumbText)
-      ? Suggest.displayThumbText(d.thumb_text)
-      : (d.thumb_text || "");
-    const thumbText = tt
-      ? '<div class="thumb-text">' + esc(tt) + '</div>'
-      : '<div class="thumb-text empty"></div>';
-    const tagChip = d.pattern_tag ? '<span class="chip tag">' + esc(d.pattern_tag) + '</span>' : '';
-    const kindNote = d.fmt_kind === "auto" ? ' <span class="kind">(auto-slotted)</span>' : (d.fmt_kind === "family" ? ' <span class="kind">(format family)</span>' : '');
-    const fmt = d.title_format
-      ? '<div class="fmt"><strong>Title format</strong> ' + esc(d.title_format) + kindNote + '</div>'
-      : '';
-    const bannedChip = d.banned ? '<span class="chip banned">Banned format</span>' : '';
-    const isYt = d.source === "yt-research";
-    const mult = d.multiple_label ? '<span class="mult" title="' + (isYt ? "YouTube outlier score" : "Views vs channel median") + '">' + esc(d.multiple_label) + (isYt ? ' YouTube score' : '') + '</span>' : '';
-    const ytl = d.yt_label ? '<span class="mult" title="From YouTube Research Outliers 2026-11-20">' + esc(d.yt_label) + '</span>' : '';
-    const views = d.views_label ? '<span class="views">' + esc(d.views_label) + ' views</span>' : '';
-    const date = isYt ? (d.age ? '<span>' + esc(d.age) + '</span>' : '') : (d.date ? '<span>' + esc(d.date) + '</span>' : '');
-    const title = d.title || d.id;
-    const freshChip = (d.date && (Date.now() - new Date(d.date + "T12:00:00").getTime()) <= 7*86400000) ? '<span class="chip fresh" title="Uploaded in the last 7 days">New</span>' : '';
-    const overChip = d.over ? '<span class="chip over" title="Overused: used 4+ times in the last 30 days or 8+ examples seen">Overused</span>' : '';
-    const olderChip = d.older ? '<span class="chip older">Old</span>' : '';
-    const belowChip = d.below_cutoff ? '<span class="chip below" title="Under the 2x outlier cutoff on the vidIQ-style multiple">Below 2x</span>' : '';
-    const stats = (d.age_days != null ? '<div class="stats">Age ' + (d.approx_date ? '~' : '') + d.age_days + ' days' + (d.approx_date ? ' (approx, YouTube shows months)' : '') + (d.examples != null ? ' · Examples seen ' + d.examples : '') + ' · Times used ' + (d.used || 0) + ' (last 30d ' + (d.used30 || 0) + ')</div>' : '');
-    return (
-      '<article class="card" data-id="' + esc(d.id) + '">' +
-        '<a class="thumb-wrap" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + img + '</a>' +
-        '<div class="body">' +
-          '<div class="title"><a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + '</a></div>' +
-          '<div class="meta">' +
-            (d.channel ? '<span class="channel">' + esc(d.channel) + '</span>' : '') +
-            mult + ytl + views + date +
-          '</div>' +
-          '<div class="chips">' + freshChip + overChip + olderChip + belowChip + '</div>' + stats +
-          thumbText +
-          fmt +
-        '</div>' +
-      '</article>'
-    );
-  }).join("");
-}
-
-function exampleHtml(e) {
-  const img = thumbSrc(e)
-    ? '<img src="' + esc(thumbSrc(e)) + '" alt="" loading="lazy">'
+function cardHtml(d) {
+  const url = esc(d.url);
+  const img = d.image
+    ? '<img src="' + esc(d.image) + '" alt="" loading="lazy" decoding="async">'
     : '<div class="thumb-missing">No thumbnail</div>';
-  const tt = Suggest.displayThumbText(e.thumb_text || "");
+  const meta = [];
+  const ch = channelName(d.channel);
+  if (ch) meta.push(esc(ch));
+  if (d.views_label) meta.push(esc(d.views_label) + " views");
+  const dt = fmtDate(d);
+  if (dt) meta.push(esc(dt));
+  const mult = d.multiple_label
+    ? '<span class="mult' + (d.below_cutoff ? ' low' : '') + '" title="Views vs channel average">' + esc(d.multiple_label) + '</span>'
+    : '';
+  const chips = [];
+  if (isNew(d)) chips.push('<span class="chip new" title="Uploaded in the last 7 days">New</span>');
+  if (d.over) chips.push('<span class="chip" title="Format used 4+ times in the last 30 days">Overused</span>');
+  if (d.older) chips.push('<span class="chip">Old</span>');
+  if (d.below_cutoff) chips.push('<span class="chip" title="Under the 2x outlier cutoff">Below 2x</span>');
   return (
-    '<article class="ex">' +
-      '<a class="ex-thumb" href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + img + '</a>' +
-      '<div class="ex-body">' +
-        '<div class="ex-title"><a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.title || e.id) + '</a></div>' +
-        '<div class="ex-meta">' +
-          (e.channel ? '<span>' + esc(e.channel) + '</span>' : '') +
-          (e.multiple_label ? '<span class="mult">' + esc(e.multiple_label) + '</span>' : '') +
-        '</div>' +
-        '' +
-        (tt ? '<div class="ex-tt">' + esc(tt) + '</div>' : '') +
-      '</div>' +
+    '<article class="card">' +
+      '<a class="thumb" href="' + url + '" target="_blank" rel="noopener noreferrer">' + img + '</a>' +
+      '<h3 class="card-title"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(d.title || d.id) + '</a></h3>' +
+      '<div class="meta-row"><span class="meta">' + meta.join('<span class="sep">&middot;</span>') + '</span>' + mult + '</div>' +
+      (d.title_format ? '<div class="fmt">' + esc(d.title_format) + '</div>' : '') +
+      (chips.length ? '<div class="chips">' + chips.join("") + '</div>' : '') +
     '</article>'
   );
 }
 
-function renderSuggestions(idea) {
-  const rows = Suggest.suggestFormats(idea, SUGGEST_DATA);
-  $suggestResults.hidden = false;
-  if (!rows.length) {
-    $suggestResults.innerHTML = '<p class="suggest-empty">No formats are saved in the bank.</p>';
-    return rows;
-  }
-  const meta = '<div class="back-bar"><button type="button" class="back-btn">&larr; Back to gallery</button></div><p class="suggest-meta">Showing all ' + rows.length + ' formats, strongest matches first.</p>';
-  const cards = rows.map((r, i) => {
-    const score = (r.score != null)
-      ? '<span class="fmt-score">' + esc(String(r.score)) + '</span>'
-      : '';
-    const why = r.why ? '<p class="fmt-why">' + esc(r.why) + '</p>' : '';
-    const drafts = [];
-    if (r.draft_title || r.draft) {
-      drafts.push('<p class="fmt-draft"><span class="lbl">Draft title</span> ' + esc(r.draft_title || r.draft) + '</p>');
-    }
-    return (
-      '<article class="fmt-card" data-rank="' + (i + 1) + '">' +
-        '<p class="fmt-skel"><span class="n">' + (i + 1) + '.</span> ' + esc(r.skeleton) + score + '</p>' +
-        why +
-        drafts.join("") +
-        '<div class="fmt-exs">' + r.examples.map(exampleHtml).join("") + '</div>' +
-      '</article>'
-    );
-  }).join("");
-  $suggestResults.innerHTML = meta + cards;
-  return rows;
+function render() {
+  const q = $q.value.trim().toLowerCase();
+  const pool = tabRows();
+  const rows = pool.filter(d => {
+    if ($hideOver.checked && d.over) return false;
+    if ($hideOld.checked && d.older) return false;
+    if (q && !hay(d).includes(q)) return false;
+    return true;
+  });
+  rows.sort(SORTERS[$sort.value] || compareNewest);
+  updateCounts();
+  $shown.textContent = rows.length === pool.length
+    ? rows.length.toLocaleString("en-US") + " videos"
+    : rows.length.toLocaleString("en-US") + " of " + pool.length.toLocaleString("en-US");
+  $grid.innerHTML = rows.length ? rows.map(cardHtml).join("") : '<p class="empty">No videos match these filters.</p>';
 }
 
-function updateThumbCheck() {
-  $thumbCheck.textContent = Suggest.thumbCheck($suggestQ.value);
+/* Format finder */
+let SUGGEST_ROWS = [];
+let SUGGEST_SHOWN = 0;
+function fmtRowHtml(r) {
+  const draft = r.draft_title || r.draft;
+  const exs = r.examples.slice(0, 3).map(e =>
+    '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(e.title || e.id) + '">' +
+      (e.image ? '<img src="' + esc(e.image) + '" alt="" loading="lazy">' : '') + '</a>'
+  ).join("");
+  return (
+    '<div class="fmt-row">' +
+      '<div><div class="fmt-skel">' + esc(r.skeleton) + '</div>' +
+      (draft && draft !== r.skeleton ? '<div class="fmt-draft">Draft: <b>' + esc(draft) + '</b></div>' : '') + '</div>' +
+      '<div class="fmt-exs">' + exs + '</div>' +
+    '</div>'
+  );
 }
-
-$suggestQ.addEventListener("input", updateThumbCheck);
+function drawSuggestions(idea) {
+  const list = SUGGEST_ROWS.slice(0, SUGGEST_SHOWN).map(fmtRowHtml).join("");
+  const more = SUGGEST_SHOWN < SUGGEST_ROWS.length
+    ? '<div class="more-row"><button type="button" class="btn" data-act="more">Show more</button></div>' : '';
+  $suggestResults.innerHTML =
+    '<div class="results-head"><h2>Best formats for <span>' + esc(idea) + '</span></h2>' +
+    '<button type="button" class="btn" data-act="close">Clear</button></div>' +
+    (SUGGEST_ROWS.length ? '<div class="fmt-list">' + list + more + '</div>' : '<p class="note">No matching formats.</p>');
+}
+let LAST_IDEA = "";
 $suggestForm.addEventListener("submit", function (ev) {
   ev.preventDefault();
-  updateThumbCheck();
   const idea = $suggestQ.value.trim();
-  if (!idea) {
-    $suggestResults.hidden = true;
-    $suggestResults.innerHTML = "";
-    return;
-  }
-  renderSuggestions(idea);
+  if (!idea) { closeSuggestions(); return; }
+  LAST_IDEA = idea;
+  SUGGEST_ROWS = Suggest.suggestFormats(idea, SUGGEST_DATA);
+  SUGGEST_SHOWN = 8;
+  $suggestResults.hidden = false;
+  drawSuggestions(idea);
 });
-updateThumbCheck();
 function closeSuggestions() {
   $suggestResults.hidden = true;
   $suggestResults.innerHTML = "";
   $suggestQ.value = "";
-  updateThumbCheck();
-  const target = document.querySelector(".controls") || document.getElementById("grid");
-  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  SUGGEST_ROWS = [];
 }
 $suggestResults.addEventListener("click", function (ev) {
-  if (ev.target.closest(".back-btn")) closeSuggestions();
+  const b = ev.target.closest("[data-act]");
+  if (!b) return;
+  if (b.getAttribute("data-act") === "close") closeSuggestions();
+  else { SUGGEST_SHOWN += 12; drawSuggestions(LAST_IDEA); }
 });
 
-$q.addEventListener("input", render);
-$tag.addEventListener("change", render);
-$source.addEventListener("change", render);
+let qTimer = null;
+$q.addEventListener("input", function () { clearTimeout(qTimer); qTimer = setTimeout(render, 120); });
 $sort.addEventListener("change", render);
-["hide-stale","hide-aging","hide-over","hide-older"].forEach(function (id) { document.getElementById(id).addEventListener("change", render); });
+$hideOver.addEventListener("change", render);
+$hideOld.addEventListener("change", render);
 document.querySelectorAll(".tab").forEach(function (b) {
   b.addEventListener("click", function () {
     TAB = b.getAttribute("data-tab");
     document.querySelectorAll(".tab").forEach(function (o) {
-      var on = o === b;
+      const on = o === b;
       o.classList.toggle("active", on);
       o.setAttribute("aria-selected", on ? "true" : "false");
     });
